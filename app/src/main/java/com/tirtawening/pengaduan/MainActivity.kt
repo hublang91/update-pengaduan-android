@@ -34,7 +34,8 @@ class MainActivity : AppCompatActivity() {
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
     private var pendingPermissionRequest: PermissionRequest? = null
 
-    private val webAppUrl = "https://script.google.com/macros/s/AKfycbyjjuJ3R9ilShvw6yZcQx2njMorP_V-k1It5UKS-c_DkMexlJm7IY1fCQojBTajSMnwXw/exec"
+    private val webAppUrl =
+        "https://script.google.com/macros/s/AKfycbyjjuJ3R9ilShvw6yZcQx2njMorP_V-k1It5UKS-c_DkMexlJm7IY1fCQojBTajSMnwXw/exec"
 
     private val requestPermissionsLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
@@ -80,6 +81,7 @@ class MainActivity : AppCompatActivity() {
                 callback.onReceiveValue(null)
             }
             cameraPhotoUri = null
+            terapkanTampilanMobile()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,6 +96,29 @@ class MainActivity : AppCompatActivity() {
         mintaIzinAwalJikaPerlu()
 
         webView.loadUrl(webAppUrl)
+    }
+
+    private fun terapkanTampilanMobile() {
+        webView.postDelayed({
+            if (::webView.isInitialized) {
+                webView.evaluateJavascript(
+                    """
+                    (function() {
+                        var meta = document.querySelector('meta[name="viewport"]');
+                        if (!meta) {
+                            meta = document.createElement('meta');
+                            meta.name = 'viewport';
+                            document.head.appendChild(meta);
+                        }
+                        meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
+                        document.documentElement.style.overflowX = 'hidden';
+                        document.body.style.overflowX = 'hidden';
+                    })();
+                    """.trimIndent(),
+                    null
+                )
+            }
+        }, 150)
     }
 
     private fun mintaIzinAwalJikaPerlu() {
@@ -129,15 +154,25 @@ class MainActivity : AppCompatActivity() {
         settings.databaseEnabled = true
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
-        settings.loadWithOverviewMode = true
-        settings.useWideViewPort = true
+
+        // Mengikuti lebar layar HP agar tidak kekecilan seperti mode desktop
+        settings.loadWithOverviewMode = false
+        settings.useWideViewPort = false
+        settings.textZoom = 100
+        settings.setSupportZoom(false)
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 
+        webView.setInitialScale(100)
         webView.addJavascriptInterface(AndroidDownloader(this), "AndroidDownloader")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                terapkanTampilanMobile()
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                 if (url.isNullOrBlank()) return false
                 if (url.startsWith("https://script.google.com") ||
