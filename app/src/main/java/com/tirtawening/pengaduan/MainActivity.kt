@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
     private var pendingPermissionRequest: PermissionRequest? = null
 
-    private val webAppUrl = "https://script.google.com/macros/s/AKfycbzzv-c1rE6nau_hGOFezqnJpLw4Vzq6CRSYq2TiBP9SJWb5btnu5d5dnKt2RwYQER7mig/exec"
+    private val webAppUrl = "https://script.google.com/macros/s/AKfycbyjjuJ3R9ilShvw6yZcQx2njMorP_V-k1It5UKS-c_DkMexlJm7IY1fCQojBTajSMnwXw/exec"
 
     private val requestPermissionsLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
@@ -142,7 +142,8 @@ class MainActivity : AppCompatActivity() {
                 if (url.isNullOrBlank()) return false
                 if (url.startsWith("https://script.google.com") ||
                     url.startsWith("https://script.googleusercontent.com") ||
-                    url.startsWith("https://accounts.google.com")
+                    url.startsWith("https://accounts.google.com") ||
+                    url.startsWith("https://drive.google.com")
                 ) {
                     return false
                 }
@@ -253,15 +254,4 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupBackButton() {
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
-                    webView.goBack()
-                } else {
-                    finish()
-                }
-            }
-        })
-    }
-}
+    private fun setupBack
