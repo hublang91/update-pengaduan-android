@@ -19,22 +19,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
-
-      - name: Setup Gradle & Build Debug APK
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Jalankan Gradle AssembleDebug
-        run: gradle assembleDebug --no-daemon
+      - name: Siapkan Gradle Wrapper & Build Debug APK
+        run: |
+          gradle wrapper --gradle-version 8.7 --no-daemon
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Hasil APK
         uses: actions/upload-artifact@v4
