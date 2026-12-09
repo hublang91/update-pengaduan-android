@@ -131,7 +131,6 @@ class MainActivity : AppCompatActivity() {
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
 
-        // Kunci skala 1:1 dengan lebar layar HP (bekerja bersama addMetaTag di Code.gs)
         settings.loadWithOverviewMode = true
         settings.useWideViewPort = true
         settings.textZoom = 100
@@ -140,9 +139,21 @@ class MainActivity : AppCompatActivity() {
         settings.displayZoomControls = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 
+        webView.setInitialScale(0)
+        webView.isHorizontalScrollBarEnabled = false
+        webView.overScrollMode = View.OVER_SCROLL_NEVER
+
         webView.addJavascriptInterface(AndroidDownloader(this), "AndroidDownloader")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                view?.scrollTo(0, 0)
+                view?.postDelayed({
+                    view.scrollTo(0, 0)
+                }, 400)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                 if (url.isNullOrBlank()) return false
                 if (url.startsWith("https://script.google.com") ||
