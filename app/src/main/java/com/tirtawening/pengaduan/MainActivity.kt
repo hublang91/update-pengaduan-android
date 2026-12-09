@@ -131,8 +131,8 @@ class MainActivity : AppCompatActivity() {
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
 
-        settings.loadWithOverviewMode = true
-        settings.useWideViewPort = true
+        settings.loadWithOverviewMode = false
+        settings.useWideViewPort = false
         settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
