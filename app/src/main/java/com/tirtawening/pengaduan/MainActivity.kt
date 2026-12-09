@@ -81,7 +81,6 @@ class MainActivity : AppCompatActivity() {
                 callback.onReceiveValue(null)
             }
             cameraPhotoUri = null
-            terapkanTampilanMobile()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -96,30 +95,6 @@ class MainActivity : AppCompatActivity() {
         mintaIzinAwalJikaPerlu()
 
         webView.loadUrl(webAppUrl)
-    }
-
-    private fun terapkanTampilanMobile() {
-        webView.postDelayed({
-            if (::webView.isInitialized) {
-                webView.evaluateJavascript(
-                    """
-                    (function() {
-                        var meta = document.querySelector('meta[name="viewport"]');
-                        if (!meta) {
-                            meta = document.createElement('meta');
-                            meta.name = 'viewport';
-                            document.head.appendChild(meta);
-                        }
-                        meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
-                        document.documentElement.style.overflowX = 'hidden';
-                        document.body.style.overflowX = 'hidden';
-                        document.body.style.zoom = '1.0';
-                    })();
-                    """.trimIndent(),
-                    null
-                )
-            }
-        }, 200)
     }
 
     private fun mintaIzinAwalJikaPerlu() {
@@ -156,8 +131,9 @@ class MainActivity : AppCompatActivity() {
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
 
-        settings.loadWithOverviewMode = true
-        settings.useWideViewPort = true
+        // Kunci skala 1:1 dengan lebar layar HP (bekerja bersama addMetaTag di Code.gs)
+        settings.loadWithOverviewMode = false
+        settings.useWideViewPort = false
         settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
@@ -167,11 +143,6 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(AndroidDownloader(this), "AndroidDownloader")
 
         webView.webViewClient = object : WebViewClient() {
-            override fun onPageFinished(view: WebView?, url: String?) {
-                super.onPageFinished(view, url)
-                terapkanTampilanMobile()
-            }
-
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                 if (url.isNullOrBlank()) return false
                 if (url.startsWith("https://script.google.com") ||
