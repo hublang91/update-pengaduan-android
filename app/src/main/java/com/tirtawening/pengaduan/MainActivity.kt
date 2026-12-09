@@ -111,9 +111,7 @@ class MainActivity : AppCompatActivity() {
                             document.head.appendChild(meta);
                         }
                         meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
-                        document.documentElement.style.maxWidth = '100vw';
                         document.documentElement.style.overflowX = 'hidden';
-                        document.body.style.maxWidth = '100vw';
                         document.body.style.overflowX = 'hidden';
                         document.body.style.zoom = '1.0';
                     })();
@@ -158,8 +156,9 @@ class MainActivity : AppCompatActivity() {
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
 
-        settings.loadWithOverviewMode = true
-        settings.useWideViewPort = true
+        // Ikuti lebar layar perangkat agar tampilan pas seperti browser HP
+        settings.loadWithOverviewMode = false
+        settings.useWideViewPort = false
         settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
