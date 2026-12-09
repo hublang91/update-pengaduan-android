@@ -119,7 +119,7 @@ class MainActivity : AppCompatActivity() {
                     null
                 )
             }
-        }, 150)
+        }, 200)
     }
 
     private fun mintaIzinAwalJikaPerlu() {
@@ -156,9 +156,8 @@ class MainActivity : AppCompatActivity() {
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
 
-        // Ikuti lebar layar perangkat agar tampilan pas seperti browser HP
-        settings.loadWithOverviewMode = false
-        settings.useWideViewPort = false
+        settings.loadWithOverviewMode = true
+        settings.useWideViewPort = true
         settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
