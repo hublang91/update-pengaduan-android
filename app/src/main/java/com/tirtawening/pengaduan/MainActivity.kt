@@ -111,15 +111,17 @@ class MainActivity : AppCompatActivity() {
                             document.head.appendChild(meta);
                         }
                         meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
-                        document.documentElement.style.minHeight = '100%';
-                        document.body.style.minHeight = '100vh';
+                        document.documentElement.style.maxWidth = '100vw';
+                        document.documentElement.style.overflowX = 'hidden';
+                        document.body.style.maxWidth = '100vw';
+                        document.body.style.overflowX = 'hidden';
                         document.body.style.zoom = '1.0';
                     })();
                     """.trimIndent(),
                     null
                 )
             }
-        }, 180)
+        }, 150)
     }
 
     private fun mintaIzinAwalJikaPerlu() {
@@ -158,7 +160,7 @@ class MainActivity : AppCompatActivity() {
 
         settings.loadWithOverviewMode = true
         settings.useWideViewPort = true
-        settings.textZoom = 115
+        settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
