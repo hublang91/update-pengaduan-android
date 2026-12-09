@@ -132,8 +132,8 @@ class MainActivity : AppCompatActivity() {
         settings.mediaPlaybackRequiresUserGesture = false
 
         // Kunci skala 1:1 dengan lebar layar HP (bekerja bersama addMetaTag di Code.gs)
-        settings.loadWithOverviewMode = false
-        settings.useWideViewPort = false
+        settings.loadWithOverviewMode = true
+        settings.useWideViewPort = true
         settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
