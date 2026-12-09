@@ -111,14 +111,15 @@ class MainActivity : AppCompatActivity() {
                             document.head.appendChild(meta);
                         }
                         meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no');
-                        document.documentElement.style.overflowX = 'hidden';
-                        document.body.style.overflowX = 'hidden';
+                        document.documentElement.style.minHeight = '100%';
+                        document.body.style.minHeight = '100vh';
+                        document.body.style.zoom = '1.25';
                     })();
                     """.trimIndent(),
                     null
                 )
             }
-        }, 150)
+        }, 180)
     }
 
     private fun mintaIzinAwalJikaPerlu() {
@@ -155,16 +156,14 @@ class MainActivity : AppCompatActivity() {
         settings.setGeolocationEnabled(true)
         settings.mediaPlaybackRequiresUserGesture = false
 
-        // Mengikuti lebar layar HP agar tidak kekecilan seperti mode desktop
-        settings.loadWithOverviewMode = false
-        settings.useWideViewPort = false
-        settings.textZoom = 100
+        settings.loadWithOverviewMode = true
+        settings.useWideViewPort = true
+        settings.textZoom = 140
         settings.setSupportZoom(false)
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 
-        webView.setInitialScale(100)
         webView.addJavascriptInterface(AndroidDownloader(this), "AndroidDownloader")
 
         webView.webViewClient = object : WebViewClient() {
